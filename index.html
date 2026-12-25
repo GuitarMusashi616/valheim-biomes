@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tenth World: a 3D guide to Valheim's biomes</title>
+<meta name="description" content="Explore all nine Valheim biomes in 3D. Every creature with its attacks, weaknesses and drops, a full armory, items, and the mechanics that keep you alive.">
+<meta name="theme-color" content="#16232a">
+<meta property="og:title" content="Tenth World: a 3D guide to Valheim's biomes">
+<meta property="og:description" content="Nine biomes, every creature, and how not to die.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://guitarmusashi616.github.io/valheim-biomes/assets/preview.jpg">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="vendor/fonts/grenze-gotisch-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="scene" aria-label="3D map of the biomes. Everything shown here is also in the lists."></canvas>
+<div id="labels"></div>
+
+<header id="top">
+  <a class="brand" href="#/">Tenth World</a>
+  <nav id="nav" aria-label="Main">
+    <a href="#/" data-nav="world">Biomes</a>
+    <a href="#/where" data-nav="where">Where am I?</a>
+    <a href="#/creatures" data-nav="creatures">Creatures</a>
+    <a href="#/armory" data-nav="armory">Armory</a>
+    <a href="#/items" data-nav="items">Items</a>
+    <a href="#/mechanics" data-nav="mechanics">Mechanics</a>
+  </nav>
+  <button id="find" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 4 4"/></svg><span>Search</span><kbd>/</kbd></button>
+</header>
+
+<nav id="rail" aria-label="Biomes in order of difficulty"></nav>
+<aside id="panel" hidden></aside>
+<main id="sheet" hidden tabindex="-1"></main>
+<div id="cam" role="group" aria-label="Camera">
+  <button type="button" data-cam="left" aria-label="Turn left">⟲</button><button type="button" data-cam="right" aria-label="Turn right">⟳</button>
+  <button type="button" data-cam="in" aria-label="Zoom in">+</button><button type="button" data-cam="out" aria-label="Zoom out">−</button>
+</div>
+<div id="card" role="tooltip" hidden></div>
+<dialog id="search" aria-label="Search"><input type="search" placeholder="Creature, item, weapon, mechanic" autocomplete="off" aria-label="Search everything"><div class="results"></div></dialog>
+<noscript><p class="nojs">This guide needs JavaScript to run.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
